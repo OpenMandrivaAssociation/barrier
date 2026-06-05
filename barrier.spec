@@ -1,7 +1,7 @@
 Summary:	An Open-source KVM software
 Name:		barrier
 Version:	2.4.0
-Release:	1
+Release:	2
 License:	GPLv2
 Group:		Utility
 URL:		https://github.com/debauchee/%{name}
