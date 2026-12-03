@@ -1,0 +1,31 @@
+--- a/src/lib/base/String.h
++++ b/src/lib/base/String.h
+@@ -22,6 +22,7 @@
+ #include "common/stdstring.h"
+ 
+ #include <stdarg.h>
++#include <cstdint>
+ #include <vector>
+ 
+ // use standard C++ string class for our string class
+--- a/src/lib/net/FingerprintData.h
++++ b/src/lib/net/FingerprintData.h
+@@ -19,6 +19,7 @@
+ #define BARRIER_LIB_NET_FINGERPRINT_DATA_H
+ 
+ #include <string>
++#include <cstdint>
+ #include <vector>
+ 
+ namespace barrier {
+--- a/src/lib/net/SecureUtils.cpp
++++ b/src/lib/net/SecureUtils.cpp
+@@ -183,7 +183,7 @@
+     X509_gmtime_adj(X509_get_notAfter(cert), expiration_days * 24 * 3600);
+     X509_set_pubkey(cert, private_key);
+ 
+-    auto* name = X509_get_subject_name(cert);
++    auto* name = const_cast<X509_NAME *>(X509_get_subject_name(cert));
+     X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC,
+                                reinterpret_cast<const unsigned char *>("Barrier"), -1, -1, 0);
+     X509_set_issuer_name(cert, name);

@@ -8,6 +8,7 @@ URL:		https://github.com/debauchee/%{name}
 Source0:	%{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 # https://github.com/debauchee/barrier/issues/1366
 Patch0:	fix-includes.patch
+Patch1:	barrier-2.4.0-openssl4.patch
 
 BuildRequires:	cmake
 BuildRequires:	ninja
